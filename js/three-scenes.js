@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { Stage, damp, clamp, lerp, map, reduced } from './scene.js';
+import { Stage, damp, clamp, lerp, map, reduced, haze } from './scene.js';
 import { loadModel, Product, MM, A } from './product.js';
-import { macroState, ease, bezier } from './main.js';
+import { macroState, heroState, ease, bezier } from './main.js';
 
 const settle = bezier(0.16, 1, 0.3, 1);          // long, soft landing
 const inOut = ease.inOutCubic;
@@ -17,21 +17,42 @@ class Tween {
 const geo = await loadModel();
 document.documentElement.classList.add('model-ready');
 
-/* ═══════════ FIRST FOLD — the camera on its stand, turning with your pointer ═══════════ */
+/* ═══════════ FIRST FOLD — rises out of the dark, lens-up into the light, then turns to you ═══════════ */
 {
-  const stage = new Stage(document.getElementById('hero-canvas'), { fov: 24, distance: 7.4, envIntensity: 1.3, portraitFit: 0.92 });
-  const product = new Product(geo, { stand: true });
+  const stage = new Stage(document.getElementById('hero-canvas-v2'), { fov: 26, distance: 6.4, spot: true, envIntensity: 1.15, portraitFit: 0.9 });
+  const product = new Product(geo, { stand: false });
   const pivot = new THREE.Group(); pivot.add(product.root); stage.scene.add(pivot);
-  const aim = { x: 0, y: 0 }, cur = { rx: 0.5, ry: -2.4, y: -1.2 }, t0 = performance.now();
-  addEventListener('pointermove', (e) => { aim.x = (e.clientX / innerWidth - 0.5) * 2; aim.y = (e.clientY / innerHeight - 0.5) * 2; }, { passive: true });
-  const place = (w, h) => { if (w > 900) stage.camera.setViewOffset(w, h, -w * 0.2, 0, w, h); else stage.camera.clearViewOffset(); stage.camera.updateProjectionMatrix(); };
-  stage.onResize = place; place(stage.w, stage.h);
+  const dust = haze(reduced ? 0 : 280); stage.scene.add(dust);
+  const cur = { y: -3, z: -0.6, rx: -1.25, ry: 0.5 };
+  let first = true;
+
   stage.onTick = (t, dt) => {
-    const wide = stage.w > 900, intro = reduced ? 1 : settle(clamp((performance.now() - t0) / 2600));
-    const target = { rx: 0.12 + aim.y * 0.1, ry: lerp(-2.4, -0.5, intro) + aim.x * 0.22 + Math.sin(t * 0.4) * 0.03, y: (wide ? -0.36 : -1.5) - (1 - intro) * 0.5 };
-    for (const k in cur) cur[k] = damp(cur[k], target[k], 4.2, dt);
-    pivot.rotation.set(cur.rx, cur.ry, 0); pivot.position.set(0, cur.y + Math.sin(t * 0.8) * 0.012, 0);
-    stage.camera.position.z = stage.fitDistance;
+    const p = heroState.p;
+    const hh = stage.halfH(stage.fitDistance);
+    const portrait = stage.camera.aspect < 0.8;
+    const load = reduced ? 1 : settle(clamp((performance.now() - heroState.loadedAt) / 2800));
+
+    const mPos = inOut(map(p, 0.02, 0.8));
+    const mRot = inOut(map(p, 0.1, 0.9));
+    const startY = -hh - (portrait ? 0.3 : 0.42) - (1 - load) * 0.8;
+    const endY = hh * (portrait ? 0.24 : 0.14);
+
+    const target = { y: lerp(startY, endY, mPos), z: lerp(-0.6, 0, mPos), rx: lerp(-1.25, 0.1, mRot), ry: lerp(0.5, -0.52, mRot) };
+    if (first) { Object.assign(cur, target); first = false; }
+    for (const k in cur) cur[k] = damp(cur[k], target[k], 9, dt);
+
+    const idle = reduced ? 0 : 1;
+    pivot.position.set(0, cur.y + Math.sin(t * 0.8) * 0.016 * idle * mPos, cur.z);
+    pivot.rotation.set(cur.rx + Math.sin(t * 0.55) * 0.01 * idle, cur.ry + Math.sin(t * 0.4) * 0.028 * idle * mPos, 0);
+    stage.camera.position.set(0, 0, stage.fitDistance);
+
+    // brightest while the lens faces the beam; eases off as the camera turns to you
+    stage.lights.spot.intensity = lerp(150, 110, mRot) * (0.4 + 0.6 * load);
+    stage.lights.key.intensity = lerp(0.8, 2.4, mRot);
+    stage.lights.fill.intensity = lerp(0.2, 1.0, mRot);
+    stage.scene.environmentRotation.y = lerp(0.5, 0, mRot);
+    dust.userData.update?.(t);
+    dust.material.opacity = 0.75 * load * (1 - 0.45 * mPos);
     product.update(t);
   };
 }

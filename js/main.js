@@ -32,6 +32,7 @@ export const ease = {
 
 /* shared state read by the 3D scenes */
 export const macroState = { p: 0 };                       // how far the lens zoom has run, 0…1
+export const heroState = { p: 0, loadedAt: Infinity };   // the pinned first fold
 const hxState = { p: 0 };
 
 /* the highlights shot: beats and their share of the scroll (see highlights.js) */
@@ -45,12 +46,13 @@ const S = { y: scrollY, last: -1 };
 const el = {
   hx: $('#highlights'), camera: $('#camera'), cameraSticky: $('.camera-sticky'),
   duo: $('[data-duo]'), localnav: $('.localnav'),
+  hero: $('.hero'), heroSticky: $('.hero .hero-sticky'), heroEnd: $('.hero .hero-end'),
 };
 
 let L = {};
 function measure() {
   const box = (n) => { const r = n.getBoundingClientRect(); return { top: r.top + scrollY, h: n.offsetHeight }; };
-  L = { vh: innerHeight, vw: innerWidth, hx: box(el.hx), camera: box(el.camera), duo: box(el.duo) };
+  L = { vh: innerHeight, vw: innerWidth, hero: box(el.hero), hx: box(el.hx), camera: box(el.camera), duo: box(el.duo) };
   S.last = -1;
 }
 const pin = (b, y) => clamp((y - b.top) / Math.max(1, b.h - L.vh));
@@ -58,8 +60,15 @@ const pin = (b, y) => clamp((y - b.top) / Math.max(1, b.h - L.vh));
 function render(y) {
   // HIGHLIGHTS — progress through the continuous shot
   hxState.p = pin(L.hx, y);
-  // the local nav appears once the first fold is mostly gone
-  el.localnav.classList.toggle('show', y > L.vh * 0.7);
+  // FIRST FOLD — pinned; the copy and the light follow the scroll
+  const hp = pin(L.hero, y); heroState.p = hp;
+  el.heroSticky.style.setProperty('--intro', (1 - ease.inOutSine(map(hp, 0.0, 0.15))).toFixed(4));
+  el.heroSticky.style.setProperty('--beam', (1 - 0.4 * ease.apple(map(hp, 0.45, 0.95))).toFixed(4));
+  el.heroSticky.style.setProperty('--floor', ease.apple(map(hp, 0.5, 0.9)).toFixed(4));
+  const endOn = el.heroEnd.classList.contains('on');
+  if (!endOn && hp > 0.86) el.heroEnd.classList.add('on'); else if (endOn && hp < 0.8) el.heroEnd.classList.remove('on');
+  // the local nav appears once the first fold is nearly through
+  el.localnav.classList.toggle('show', y > L.hero.top + L.hero.h - L.vh * 0.55);
 
   // CAMERA — the lens zooms in; the title arrives once it fills the frame
   const cp = pin(L.camera, y);
@@ -85,7 +94,7 @@ addEventListener('resize', measure);
 new ResizeObserver(measure).observe(document.body);
 
 /* page-load choreography */
-const markLoaded = () => { document.documentElement.classList.add('loaded'); };
+const markLoaded = () => { document.documentElement.classList.add('loaded'); heroState.loadedAt = performance.now(); };
 const fontsReady = Promise.race([Promise.all([document.fonts?.load?.('600 20px Euclid'), document.fonts?.load?.('400 20px Euclid'), document.fonts?.ready]).catch(() => {}), new Promise((r) => setTimeout(r, 1400))]);
 fontsReady.then(() => requestAnimationFrame(markLoaded));
 

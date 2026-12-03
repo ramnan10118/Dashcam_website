@@ -178,41 +178,16 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 /* ==========================================================================
    1. First fold — shared type, and version 2 ("the object")
    ========================================================================== */
-.kicker { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 500; color: rgba(245,245,247,.88); padding: 6px 14px 6px 10px; border-radius: 999px; background: rgba(255,255,255,.09); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); margin-bottom: 22px; }
-.kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--rec); box-shadow: 0 0 10px rgba(255,69,58,.8); animation: blink 2s steps(1) infinite; }
-.fold-title { font-size: clamp(42px, 6.2vw, 90px); font-weight: 300; line-height: 1.02; letter-spacing: -0.042em; }
-.fold-title strong { font-weight: 600; }
-.fold-sub { margin-top: 20px; font-size: clamp(17px, 1.5vw, 21px); color: rgba(245,245,247,.78); max-width: 440px; }
-.fold-cta { display: flex; align-items: center; gap: 22px; margin-top: 30px; flex-wrap: wrap; }
-.btn-md { font-size: 15px; padding: 12px 22px; }
-.text-link { font-size: 15px; color: var(--text); opacity: .85; transition: opacity .32s var(--ease); }
-.text-link:hover { opacity: 1; }
 .scroll-hint { font-size: 13px; color: var(--text-2); display: inline-flex; align-items: center; gap: 10px; }
 .scroll-hint i { width: 1px; height: 26px; background: linear-gradient(#fff, rgba(255,255,255,0)); transform-origin: top; animation: hint 2.2s var(--ease) infinite; }
 @keyframes hint { 0% { transform: scaleY(0); opacity: 1; } 55% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
-/* load-in for the first fold */
-.hero2-copy > *, .hx-intro > *, .hero2-specs { opacity: 0; transform: translate3d(0, 30px, 0); transition: opacity 1s cubic-bezier(0.45, 0.3, 0.55, 1), transform .9s cubic-bezier(0.35, 0.2, 0.5, 1); }
-.loaded .hero2-copy > *, .loaded .hx-intro > *, .loaded .hero2-specs { opacity: 1; transform: none; }
-.loaded .hero2-copy > :nth-child(1), .loaded .hx-intro > :nth-child(1) { transition-delay: .25s; }
-.loaded .hero2-copy > :nth-child(2), .loaded .hx-intro > :nth-child(2) { transition-delay: .4s; }
-.loaded .hero2-copy > :nth-child(3), .loaded .hx-intro > :nth-child(3) { transition-delay: .55s; }
-.loaded .hero2-copy > :nth-child(4), .loaded .hx-intro > :nth-child(4) { transition-delay: .7s; }
-.loaded .hero2-specs { transition-delay: .9s; }
-
-.hero2 { position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; background: radial-gradient(58% 72% at 70% 46%, #1b1b1e 0%, #0b0b0c 56%, #000 100%); --pad: max(var(--gutter), calc((100% - 1200px) / 2)); }
-.hero2-type { position: absolute; left: 50%; top: 50%; transform: translate(-24%, -56%); font-size: clamp(120px, 24vw, 400px); font-weight: 600; letter-spacing: -0.06em; line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.075); white-space: nowrap; pointer-events: none; user-select: none; }
-.hero2-copy { position: absolute; left: var(--pad); top: 50%; transform: translateY(-54%); max-width: 600px; z-index: 2; }
-.hero2 .fold-title { font-size: clamp(40px, 5.3vw, 78px); }
-.hero2-specs { position: absolute; left: var(--pad); bottom: clamp(28px, 6vh, 60px); display: flex; gap: clamp(24px, 4vw, 64px); z-index: 2; }
-.hero2-specs li { display: grid; gap: 2px; padding-top: 14px; border-top: 1px solid var(--hairline); min-width: 104px; }
-.hero2-specs b { font-size: clamp(21px, 2.2vw, 30px); font-weight: 600; letter-spacing: -0.03em; }
-.hero2-specs span { font-size: 13px; color: var(--text-2); }
-@media (max-width: 900px) {
-  .hero2-copy { top: 96px; transform: none; right: var(--pad); }
-  .hero2-type { top: 62%; font-size: 44vw; transform: translate(-50%, -50%); }
-  .hero2-specs { right: var(--pad); justify-content: space-between; gap: 12px; }
-  .hero2-specs li { min-width: 0; flex: 1; }
-}
+/* load-in for whichever first fold is showing */
+.hx-intro > * { opacity: 0; transform: translate3d(0, 30px, 0); transition: opacity 1s cubic-bezier(0.45, 0.3, 0.55, 1), transform .9s cubic-bezier(0.35, 0.2, 0.5, 1); }
+.loaded .hx-intro > * { opacity: 1; transform: none; }
+.loaded .hx-intro > :nth-child(1) { transition-delay: .25s; }
+.loaded .hx-intro > :nth-child(2) { transition-delay: .4s; }
+.loaded .hx-intro > :nth-child(3) { transition-delay: .55s; }
+.loaded .hx-intro > :nth-child(4) { transition-delay: .7s; }
 
 /* ==========================================================================
    2. Highlights — one continuous shot through the road, scrubbed by scroll
@@ -278,10 +253,24 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .statement-text { max-width: 1000px; text-align: center; font-size: clamp(36px, 5.6vw, 76px); font-weight: 600; line-height: 1.08; letter-spacing: -0.038em; }
 .statement-text .w { opacity: 0.14; will-change: opacity; }
 
-/* the dash-cam read-out along the top of the footage */
+/* ==========================================================================
+   4. PROOF — the road film tells three stories
+   ========================================================================== */       /* a real cut: all the way to black */
+
 .hud-top { top: clamp(78px, 10.5vh, 98px); bottom: auto; left: var(--pad); right: var(--pad); z-index: 4; opacity: var(--ui, 0); font-size: 12.5px; }
 
-/* icon shapes shared by several sections */
+/* evidence brackets pinned to things in the footage */
+.mark {
+  --c: rgba(255,255,255,.96); --l: 14px; --t: 1.5px;
+  position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .28s var(--ease);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / var(--l) var(--t) no-repeat, linear-gradient(var(--c), var(--c)) left top / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / var(--l) var(--t) no-repeat, linear-gradient(var(--c), var(--c)) right top / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / var(--l) var(--t) no-repeat, linear-gradient(var(--c), var(--c)) left bottom / var(--t) var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / var(--l) var(--t) no-repeat, linear-gradient(var(--c), var(--c)) right bottom / var(--t) var(--l) no-repeat;
+}
+.mark.on { opacity: 1; }
+
 :root { --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.6 8.4l2.8 2.8 6-6.2' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 /* ==========================================================================
@@ -788,7 +777,105 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   .hx-cover .shield, .hx-cover.on .shield { transform: none; }
 }
 
+/* ==========================================================================
+   v4 — first folds, camera only. [data-hero] on <html> picks one.
+   ========================================================================== */
+
+/* ── v2: the original (copied from v2/styles.css) ── */
+.hero { height: 320vh; position: relative; background: var(--black); }
+.hero-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+
+/* volumetric beam: three soft layers, no hard edges */
+.beam {
+  position: absolute; inset: 0; pointer-events: none;
+  opacity: 0; transform: scaleY(0.92); transform-origin: 50% 0;
+  transition: opacity 2.4s var(--ease) 0.1s, transform 2.8s var(--ease-out) 0.1s;
+}
+.loaded .beam { opacity: 1; transform: none; }
+.beam i { position: absolute; left: 50%; top: 0; transform: translateX(-50%); display: block; opacity: var(--beam, 1); }
+.beam-wide {
+  width: min(120vw, 1500px); height: 115%;
+  background: radial-gradient(28% 78% at 50% 0%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 45%, rgba(255,255,255,0) 72%);
+  filter: blur(10px);
+}
+.beam-core {
+  width: min(40vw, 520px); height: 100%;
+  background: radial-gradient(22% 85% at 50% 0%, rgba(255,255,255,0.42) 0%, rgba(236,240,250,0.12) 45%, rgba(255,255,255,0) 75%);
+  filter: blur(14px);
+}
+.beam-source {
+  width: min(44vw, 560px); height: 22vh; top: -11vh !important;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.18) 35%, rgba(255,255,255,0) 70%);
+  filter: blur(20px);
+}
+.floor-glow {
+  position: absolute; left: 50%; top: 58%; width: min(90vw, 1100px); height: 36vh;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,0.1), rgba(255,255,255,0) 70%);
+  opacity: var(--floor, 0); pointer-events: none;
+}
 .stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.hero-intro {
+  position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+  padding-inline: var(--gutter); pointer-events: none;
+  opacity: var(--intro, 1);
+  transform: translate3d(0, calc((1 - var(--intro, 1)) * -36px), 0);
+  filter: blur(calc((1 - var(--intro, 1)) * 8px));
+}
+.hero-title { font-size: clamp(46px, 7vw, 96px); line-height: 1.02; letter-spacing: -0.042em; font-weight: 300; }
+.hero-title .ln { display: block; }
+.hero-title .strong { font-weight: 600; }
+.hero-sub { margin-top: 22px; font-size: clamp(17px, 1.55vw, 21px); color: var(--text-2); }
+
+/* on-load stagger */
+.hero-intro .ln { opacity: 0; transform: translate3d(0, 30px, 0); transition: opacity 1s cubic-bezier(0.45, 0.3, 0.55, 1), transform 0.9s cubic-bezier(0.35, 0.2, 0.5, 1); }
+.loaded .hero-intro .ln { opacity: 1; transform: none; }
+.loaded .hero-intro .ln:nth-child(1) { transition-delay: 0.7s; }
+.loaded .hero-intro .ln:nth-child(2) { transition-delay: 0.85s; }
+.loaded .hero-intro .hero-sub { transition-delay: 1.05s; }
+
+.hero-end {
+  position: absolute; left: 0; right: 0; bottom: clamp(32px, 7vh, 76px);
+  width: min(var(--container), 100% - var(--gutter) * 2); margin-inline: auto;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  pointer-events: none;
+}
+.hero-end.on { pointer-events: auto; }
+.hero-end .ln { opacity: 0; transform: translate3d(0, 30px, 0); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease-out); }
+.hero-end.on .ln { opacity: 1; transform: none; transition: opacity var(--reveal-fade), transform var(--reveal-rise); }
+.hero-end.on .ln:nth-child(2) { transition-delay: 0.16s; }
+.hero-end.on .hero-pill { transition-delay: 0.32s; }
+.hero-end .eyebrow { color: var(--text); font-size: clamp(17px, 1.5vw, 21px); margin-bottom: 4px; }
+.hero-end-title { font-size: clamp(42px, 5.4vw, 72px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; }
+.hero-pill {
+  display: flex; align-items: center; gap: 16px;
+  padding: 8px 8px 8px 20px; border-radius: 999px;
+  background: rgba(40, 40, 44, 0.62); border: 1px solid var(--hairline);
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+  font-size: 13px; color: var(--text-2);
+}
+
+.scroll-cue { position: absolute; left: 50%; bottom: 28px; margin-left: -11px; width: 22px; height: 34px; border: 1.5px solid rgba(255,255,255,.32); border-radius: 12px; opacity: 0; transition: opacity 1s var(--ease) 1.6s; }
+.loaded .scroll-cue { opacity: var(--intro, 1); }
+.scroll-cue span { position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--text); animation: cue 2s var(--ease) infinite; }
+@media (max-width: 760px) { .hero-pill span { display: none; } .hero-pill { padding: 6px; } }
+
+/* ── shared by A, B and C ── */
+.fold { position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; background: #000; --pad: max(var(--gutter), calc((100% - 1280px) / 2)); --fp: 0; }
+.fold .stage-canvas { z-index: 2; }
+
+/* ── A: the wordmark ── */                      /* the same word, outlined, in front of the camera */
+
+/* ── B: the lens ── */
+
+/* ── C: the spec sheet ── */
+
+/* ==========================================================================
+   v4 flow — "Sees what you saw": the lens zooms in and the road stories open inside it.
+   The stories start two screens early, so they are pinned over the camera for its last screen of scroll,
+   masked to the circle of the lens opening (--iris-r, measured from the 3D scene) until that fills the screen.
+   ========================================================================== */
 
 /* ==========================================================================
    Footer game — pull the car back and let go; its headlight flashes "DRIVE SAFE" in Morse (js/footer.js)
