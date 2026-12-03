@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ACKO DriveCam | A dashcam that comes with ACKO car insurance</title>
+  <meta name="description" content="ACKO DriveCam records every drive in 1440p and locks the footage the moment it senses an impact. It comes with ACKO car insurance. Join early access." />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:title" content="ACKO DriveCam" />
+  <meta property="og:description" content="A dashcam that comes with ACKO car insurance. Join early access." />
+
+  <link rel="preconnect" href="https://pub-c050457d48794d5bb9ffc2b4649de2c1.r2.dev" crossorigin />
+  <link rel="preload" as="font" type="font/otf" href="https://pub-c050457d48794d5bb9ffc2b4649de2c1.r2.dev/Euclid%20Font/EuclidCircularB-Semibold.otf" crossorigin />
+  <link rel="preload" as="font" type="font/otf" href="https://pub-c050457d48794d5bb9ffc2b4649de2c1.r2.dev/Euclid%20Font/EuclidCircularB-Regular.otf" crossorigin />
+  <link rel="preload" as="font" type="font/otf" href="https://pub-c050457d48794d5bb9ffc2b4649de2c1.r2.dev/Euclid%20Font/EuclidCircularB-Light.otf" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="acko-logo" viewBox="0 0 527.58 126.62">
+      <g fill="currentColor">
+        <path d="M225.37,21.1h22.24l35.44,84.42h-24.74l-6.07-14.97h-32.11l-5.95,14.97h-24.26l35.44-84.42ZM245.59,72.47l-9.28-23.83-9.39,23.83h18.67Z"/>
+        <path d="M277.56,63.55v-.24c0-24.26,18.67-43.29,43.88-43.29,17.01,0,27.95,7.14,35.32,17.36l-17.36,13.44c-4.76-5.95-10.23-9.75-18.2-9.75-11.65,0-19.86,9.87-19.86,22v.24c0,12.49,8.21,22.24,19.86,22.24,8.68,0,13.8-4.04,18.79-10.11l17.36,12.37c-7.85,10.82-18.43,18.79-36.87,18.79-23.78,0-42.93-18.2-42.93-43.05Z"/>
+        <path d="M364.6,21.1h23.07v34.25l28.66-34.25h27.35l-31.51,36.3,32.59,48.12h-27.71l-20.93-31.35-8.44,9.53v21.83h-23.07V21.1Z"/>
+        <path d="M437.91,63.55v-.24c0-23.9,19.27-43.29,44.95-43.29s44.72,19.15,44.72,43.05v.24c0,23.91-19.27,43.29-44.95,43.29s-44.72-19.15-44.72-43.05ZM504.03,63.55v-.24c0-12.01-8.68-22.48-21.41-22.48s-21.05,10.23-21.05,22.24v.24c0,12.01,8.68,22.48,21.29,22.48s21.17-10.23,21.17-22.24Z"/>
+      </g>
+      <path fill="#4e29bb" d="M168.83,44.06v38.35c0,2.94-1.37,5.49-4.14,7.25-34.68,22-60.94,31.24-70.12,33.81-12.67,3.55-19.38,3.18-20.48,3.1-23.13-1.62-62.1-32.45-62.1-32.45,0,0,31.79,7.52,105.26-26.34,13.77-6.35,29.15-13.2,47.02-21.22,0,0,3.9-1.63,4.56-2.5Z"/>
+      <path fill="#926ff3" d="M166.79,42.99c.44-.27,1.03-.64,1.23-1.37.18-.66.1-1.48-.27-2.07-.68-1.08-1.81-1.8-3.06-2.59C130.01,14.97,103.75,5.72,94.56,3.15,81.89-.4,75.18-.03,74.09.05,50.96,1.67,11.99,32.5,11.99,32.5c0,0,31.79-7.52,105.26,26.34,2.36,1.09,4.78,2.19,7.24,3.32l40.13-18.02s1.48-.71,2.17-1.14Z"/>
+      <path fill="#b59cf5" d="M49.22,63.28c.04-8.18,1.1-16.37,3.04-24.46,0,0,.26-1.01.26-1.01-14.47-3.3-25.13-3.99-31.54-3.99-5.29,0-8.09.46-9.05.66-1.72.37-2.94,1.69-3.81,2.81C2.96,43.94,0,53.41,0,63.28H0c0,9.87,2.96,19.34,8.13,25.98.87,1.11,2.08,2.44,3.81,2.81.96.2,3.76.66,9.05.66,6.4,0,17.07-.69,31.54-3.99,0,0-.26-1.01-.26-1.01-1.94-8.09-3-16.28-3.04-24.46Z"/>
+    </symbol>
+    <symbol id="acko-logo-mono" viewBox="0 0 527.58 126.62">
+      <g fill="currentColor">
+        <path d="M225.37,21.1h22.24l35.44,84.42h-24.74l-6.07-14.97h-32.11l-5.95,14.97h-24.26l35.44-84.42ZM245.59,72.47l-9.28-23.83-9.39,23.83h18.67Z"/>
+        <path d="M277.56,63.55v-.24c0-24.26,18.67-43.29,43.88-43.29,17.01,0,27.95,7.14,35.32,17.36l-17.36,13.44c-4.76-5.95-10.23-9.75-18.2-9.75-11.65,0-19.86,9.87-19.86,22v.24c0,12.49,8.21,22.24,19.86,22.24,8.68,0,13.8-4.04,18.79-10.11l17.36,12.37c-7.85,10.82-18.43,18.79-36.87,18.79-23.78,0-42.93-18.2-42.93-43.05Z"/>
+        <path d="M364.6,21.1h23.07v34.25l28.66-34.25h27.35l-31.51,36.3,32.59,48.12h-27.71l-20.93-31.35-8.44,9.53v21.83h-23.07V21.1Z"/>
+        <path d="M437.91,63.55v-.24c0-23.9,19.27-43.29,44.95-43.29s44.72,19.15,44.72,43.05v.24c0,23.91-19.27,43.29-44.95,43.29s-44.72-19.15-44.72-43.05ZM504.03,63.55v-.24c0-12.01-8.68-22.48-21.41-22.48s-21.05,10.23-21.05,22.24v.24c0,12.01,8.68,22.48,21.29,22.48s21.17-10.23,21.17-22.24Z"/>
+      </g>
+      <path fill="currentColor" d="M168.83,44.06v38.35c0,2.94-1.37,5.49-4.14,7.25-34.68,22-60.94,31.24-70.12,33.81-12.67,3.55-19.38,3.18-20.48,3.1-23.13-1.62-62.1-32.45-62.1-32.45,0,0,31.79,7.52,105.26-26.34,13.77-6.35,29.15-13.2,47.02-21.22,0,0,3.9-1.63,4.56-2.5Z"/>
+      <path fill="currentColor" fill-opacity=".78" d="M166.79,42.99c.44-.27,1.03-.64,1.23-1.37.18-.66.1-1.48-.27-2.07-.68-1.08-1.81-1.8-3.06-2.59C130.01,14.97,103.75,5.72,94.56,3.15,81.89-.4,75.18-.03,74.09.05,50.96,1.67,11.99,32.5,11.99,32.5c0,0,31.79-7.52,105.26,26.34,2.36,1.09,4.78,2.19,7.24,3.32l40.13-18.02s1.48-.71,2.17-1.14Z"/>
+      <path fill="currentColor" fill-opacity=".55" d="M49.22,63.28c.04-8.18,1.1-16.37,3.04-24.46,0,0,.26-1.01.26-1.01-14.47-3.3-25.13-3.99-31.54-3.99-5.29,0-8.09.46-9.05.66-1.72.37-2.94,1.69-3.81,2.81C2.96,43.94,0,53.41,0,63.28H0c0,9.87,2.96,19.34,8.13,25.98.87,1.11,2.08,2.44,3.81,2.81.96.2,3.76.66,9.05.66,6.4,0,17.07-.69,31.54-3.99,0,0-.26-1.01-.26-1.01-1.94-8.09-3-16.28-3.04-24.46Z"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar" aria-label="ACKO">
+    <a class="logo-link" href="#top" aria-label="ACKO home"><svg class="logo" role="img" aria-label="ACKO"><use href="#acko-logo" /></svg></a>
+    <a class="topbar-link" href="#early-access">Get early access</a>
+  </header>
+
+  <nav class="localnav" aria-label="DriveCam">
+    <a class="localnav-title" href="#top"><svg class="logo" role="img" aria-label="ACKO"><use href="#acko-logo" /></svg><span>DriveCam</span></a>
+    <div class="localnav-links">
+      <a href="#highlights">Overview</a>
+      <a href="#camera">Camera</a>
+      <a href="#closer-look">Closer look</a>
+      <a href="#benefits">Benefits</a>
+      <a href="#faq">FAQs</a>
+    </div>
+    <a class="btn btn-sm" href="#early-access">Get early access</a>
+  </nav>
+
+  <main id="top">
+
+    <!-- ═════════ 1. FIRST FOLD — the camera on its stand beside large type ═════════ -->
+    <section class="hero2" id="hero" aria-label="Introducing ACKO DriveCam">
+      <div class="hero2-type" aria-hidden="true">DriveCam</div>
+      <canvas class="stage-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero2-copy">
+        <p class="kicker"><i></i>Comes with ACKO car insurance</p>
+        <h1 class="fold-title">Introducing the<br /><strong>ACKO DriveCam.</strong></h1>
+        <p class="fold-sub">Our premium car insurance, now paired with a dashcam.</p>
+        <div class="fold-cta"><a class="btn btn-md" href="#early-access">Get early access</a><a class="text-link" href="#highlights">See what it does <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <ul class="hero2-specs" aria-label="Key specifications">
+        <li><b>1440p</b><span>Quad HD video</span></li>
+        <li><b>156°</b><span>Wide-angle view</span></li>
+        <li><b>Auto‑lock</b><span>On impact</span></li>
+      </ul>
+    </section>
+
+    <!-- ═════════ 2. HIGHLIGHTS — one continuous shot, scrubbed by scroll ═════════ -->
+    <section class="hx" id="highlights" aria-label="Highlights">
+      <div class="hx-sticky">
+        <canvas class="hx-canvas" data-hx aria-hidden="true"></canvas>
+        <div class="hx-shade" aria-hidden="true"></div>
+
+        <div class="hud hud-top hx-hud" aria-hidden="true">
+          <span class="hud-rec"><i></i>REC</span><span class="hud-time" data-clock></span><span class="hud-spec">1440p · Night</span>
+        </div>
+
+        <div class="hx-copy">
+          <article class="hx-beat" data-art="video">
+            <p class="eyebrow">Video</p>
+            <h2 class="headline-lg"><span data-hx-num="video">1440</span>p Quad HD.</h2>
+            <p class="body-lg">Night vision keeps it clear, even after dark.</p>
+          </article>
+          <article class="hx-beat" data-art="fov">
+            <p class="eyebrow">Field of view</p>
+            <h2 class="headline-lg"><span data-hx-num="fov">156</span>° wide.</h2>
+            <p class="body-lg">The lens takes in the lanes beside you, not just the one ahead.</p>
+          </article>
+          <article class="hx-beat" data-art="lock">
+            <p class="eyebrow">Impact</p>
+            <h2 class="headline-lg">Footage locks on impact.</h2>
+            <p class="body-lg">The instant it senses an impact, the clip is protected from being recorded over.</p>
+          </article>
+        </div>
+
+        <!-- the insurance fold: a shield over the car -->
+        <article class="hx-cover" data-art="cover">
+          <svg class="shield" viewBox="0 0 120 138" aria-hidden="true">
+            <defs>
+              <linearGradient id="shield-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ab8dff" /><stop offset=".48" stop-color="#6f47ea" /><stop offset="1" stop-color="#3d1da3" /></linearGradient>
+              <linearGradient id="shield-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+            </defs>
+            <path d="M60 5c15 9 31 13 47 14v43c0 33-21 56-47 70C34 118 13 95 13 62V19c16-1 32-5 47-14z" fill="url(#shield-fill)" />
+            <path d="M60 5c15 9 31 13 47 14v25C82 40 40 46 13 66V19c16-1 32-5 47-14z" fill="url(#shield-sheen)" />
+            <path d="M60 5c15 9 31 13 47 14v43c0 33-21 56-47 70C34 118 13 95 13 62V19c16-1 32-5 47-14z" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.4" />
+            <use href="#acko-logo-mono" x="24" y="51" width="72" height="17.3" />
+          </svg>
+          <h2 class="headline-lg">Comes with ACKO car&nbsp;insurance.</h2>
+          <p class="body-lg">No extra cost for the camera.</p>
+          <i class="tether"></i>
+        </article>
+
+        <div class="hx-wipe">
+          <span class="l" aria-hidden="true">Without night vision</span><span class="r" aria-hidden="true">DriveCam</span>
+          <button class="hx-grip" type="button" role="slider" aria-label="Compare the view with and without night vision" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><em>Drag</em></button>
+        </div>
+        <div class="hx-clips" aria-hidden="true"><p><b>Loop recording</b><em>Locked clip</em></p><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+        <ol class="hx-rail" aria-label="Highlights">
+          <li data-beat="video" role="button" tabindex="0"><span>Quad HD</span></li>
+          <li data-beat="fov" role="button" tabindex="0"><span>156°</span></li>
+          <li data-beat="lock" role="button" tabindex="0"><span>Locks on impact</span></li>
+          <li data-beat="cover" role="button" tabindex="0"><span>Insurance</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═════════ 3. CAMERA — the lens zooms in ═════════ -->
+    <section class="camera" id="camera" aria-label="Camera">
+      <div class="camera-sticky">
+        <canvas class="stage-canvas" id="macro-canvas" aria-hidden="true"></canvas>
+        <div class="camera-title">
+          <p class="eyebrow">Camera</p>
+          <h2 class="headline-lg">Sees what you saw.</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 4. CLOSER LOOK — features beside the camera ═════════ -->
+    <section class="section closer" id="closer-look">
+      <div class="container">
+        <h2 class="headline-md reveal">Take a closer look.</h2>
+      </div>
+      <div class="viewer reveal" data-viewer data-state="overview">
+        <div class="viewer-stage">
+          <canvas class="stage-canvas" id="closer-canvas" aria-label="3D model of DriveCam. Drag to rotate."></canvas>
+          <div class="viewer-labels" aria-hidden="true"></div>
+          <div class="viewer-chip" data-side="road" aria-hidden="true"><span>Road</span><span>Cabin</span></div>
+          <p class="drag-hint" aria-hidden="true">Drag to rotate</p>
+        </div>
+
+        <div class="viewer-controls">
+          <ul class="viewer-list" role="list">
+            <li class="v-item" data-feature="lens">
+              <button type="button" class="v-pill" aria-expanded="false"><i class="plus"></i><span>Lens</span></button>
+              <div class="v-card">
+                <p><strong>Quad HD, wide‑angle, night vision.</strong> 1440p video with a 156° field of view, clear even after dark.</p>
+                <div class="v-sub" role="group" aria-label="Lens views">
+                  <button type="button" data-sub="layers" aria-pressed="true">Inside the lens</button>
+                  <button type="button" data-sub="fov" aria-pressed="false">156° view</button>
+                </div>
+              </div>
+            </li>
+            <li class="v-item" data-feature="flip">
+              <button type="button" class="v-pill" aria-expanded="false"><i class="plus"></i><span>Flips 360°</span></button>
+              <div class="v-card"><p><strong>Flips 360°.</strong> Turn the camera on its stand to record the cabin as well as the road.</p></div>
+            </li>
+            <li class="v-item" data-feature="storage">
+              <button type="button" class="v-pill" aria-expanded="false"><i class="plus"></i><span>microSD</span></button>
+              <div class="v-card"><p><strong>Up to 512GB, yours alone.</strong> Stored on your microSD card, not our servers. ACKO can’t access it.</p></div>
+            </li>
+            <li class="v-item" data-feature="controls">
+              <button type="button" class="v-pill" aria-expanded="false"><i class="plus"></i><span>Controls</span></button>
+              <div class="v-card"><p><strong>You’re in control.</strong> Switch off the camera or the microphone any time.</p></div>
+            </li>
+          </ul>
+        </div>
+
+        <button type="button" class="viewer-close" aria-label="Back to overview"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+      </div>
+    </section>
+
+    <!-- ═════════ 5. RECORDING ═════════ -->
+    <section class="section recording" id="recording">
+      <div class="container center">
+        <p class="eyebrow reveal">Recording</p>
+        <h2 class="headline-lg reveal">It just records.<br />And keeps what matters.</h2>
+      </div>
+
+      <div class="container">
+        <div class="rec-panel reveal" data-rec-state="always" aria-hidden="true">
+          <div class="rec-loop">
+            <div class="rec-status">
+              <span class="st st-always"><span class="hud-rec"><i></i>REC</span><em>Loop recording</em></span>
+              <span class="st st-impact"><span class="lock-chip">Impact detected</span><em>Clip protected from being recorded over</em></span>
+            </div>
+            <div class="gsensor">
+              <span class="gsensor-label">G‑sensor</span>
+              <svg class="gforce gforce-idle" viewBox="0 0 600 120" preserveAspectRatio="none">
+                <path d="M0 60 L40 59 L70 61 L110 60 L150 58.5 L190 61 L230 60 L270 59 L300 61.5 L340 60 L380 58.8 L420 60.6 L460 59.4 L500 60.8 L540 59.6 L600 60" />
+              </svg>
+              <svg class="gforce gforce-lg" viewBox="0 0 600 120" preserveAspectRatio="none">
+                <path d="M0 60 L180 60 L210 57 L235 63 L262 60 L284 60 L296 12 L308 108 L318 26 L328 86 L338 50 L356 62 L390 60 L600 60" />
+              </svg>
+            </div>
+            <div class="strip"><div class="strip-track"></div></div>
+            <div class="storage"><span>microSD</span><div class="bar"><i></i></div><span>Oldest clips recorded over</span></div>
+          </div>
+
+          <div class="rec-phone">
+            <div class="phone">
+              <div class="phone-island"></div>
+              <p class="phone-title">Your drives</p>
+              <p class="phone-sub">Connected to DriveCam over Wi‑Fi</p>
+              <ul class="phone-list">
+                <li><img class="thumb" alt="" /><span><b>Today, 6:42 pm</b><small class="amber">Locked · 0:30</small></span><i>↓</i></li>
+                <li><img class="thumb" alt="" /><span><b>Today, 9:15 am</b><small>0:45</small></span><i>↓</i></li>
+                <li><img class="thumb" alt="" /><span><b>Yesterday, 8:03 pm</b><small>1:00</small></span><i>↓</i></li>
+                <li><img class="thumb" alt="" /><span><b>Yesterday, 7:21 pm</b><small>1:00</small></span><i>↓</i></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-controls">
+          <div class="segmented" role="tablist" aria-label="How DriveCam records" data-rec-tabs>
+            <button role="tab" aria-selected="true" data-state="always">Always recording</button>
+            <button role="tab" aria-selected="false" data-state="impact">Locks on impact</button>
+            <button role="tab" aria-selected="false" data-state="offline">No internet needed</button>
+          </div>
+          <p class="caption-swap rec-caption" aria-live="polite"><span><strong>Always recording.</strong> It starts when your car does. Nothing to press, nothing to remember.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 6. PRIVACY ═════════ -->
+    <section class="section privacy" id="privacy">
+      <div class="container">
+        <p class="eyebrow reveal">Privacy</p>
+        <h2 class="headline-lg reveal">Your footage.<br />Yours alone.</h2>
+        <div class="privacy-grid">
+          <figure class="privacy-shot reveal">
+            <img data-still="card" alt="DriveCam with its microSD card part-way out of the slot" />
+            <figcaption>Recordings stay on the microSD card in your camera.</figcaption>
+          </figure>
+          <dl class="privacy-facts">
+            <div class="reveal"><dt>On your card</dt><dd>Stored on your microSD card, up to 512GB. Not on our servers.</dd></div>
+            <div class="reveal"><dt>Out of our reach</dt><dd>ACKO can’t access your recordings.</dd></div>
+            <div class="reveal"><dt>Shared by you</dt><dd>You share a clip only if you choose to.</dd></div>
+            <div class="reveal"><dt>Off when you say</dt><dd>Switch off the camera or the microphone any time.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 7. INSURANCE — the bridge, with the ambassadors ═════════ -->
+    <section class="section bridge" id="insurance">
+      <div class="container center">
+        <p class="headline-md muted reveal">Proof settles the argument.<br />It doesn’t fix the car.</p>
+        <h2 class="headline-xl gradient-text reveal">So we built DriveCam into your car insurance.</h2>
+        <p class="body-lg reveal">An industry‑first premium insurance plan with a dashcam.</p>
+      </div>
+      <div class="duo" data-duo>
+        <div class="duo-light" aria-hidden="true"><i></i><i></i></div>
+        <figure class="person person-a">
+          <canvas data-person="dhoni" role="img" aria-label="ACKO brand ambassador holding up the DriveCam"></canvas>
+          <span class="focus" aria-hidden="true"><b><i></i>DriveCam</b></span>
+        </figure>
+        <figure class="person person-b">
+          <canvas data-person="madhavan" role="img" aria-label="ACKO brand ambassador holding up the DriveCam"></canvas>
+          <span class="focus" aria-hidden="true"><b><i></i>DriveCam</b></span>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ═════════ 8. BENEFITS ═════════ -->
+    <section class="section benefits" id="benefits">
+      <div class="container">
+        <h2 class="headline-md reveal">Everything after the impact,<br />handled.</h2>
+      </div>
+      <div class="scroller" data-scroller>
+        <ul class="scroller-track" role="list">
+          <li class="b-card reveal">
+            <div class="b-media"><img src="assets/benefits/claims-manager.webp" alt="ACKO claims managers on a call" loading="lazy" /></div>
+            <p><strong>Relationship manager.</strong> A dedicated claims manager. You make one call, and they stay with you until your car is back.</p>
+          </li>
+          <li class="b-card reveal">
+            <div class="b-media"><img src="assets/benefits/pickup.webp" alt="Car keys being handed over" loading="lazy" /></div>
+            <p><strong>Convenience when needed.</strong> Pickup and drop, wherever you are.</p>
+          </li>
+          <li class="b-card reveal">
+            <div class="b-media"><img src="assets/benefits/garage.webp" alt="Technician inspecting a car at a partner garage" loading="lazy" /></div>
+            <p><strong>A trusted network of garages.</strong> Handpicked and monitored by ACKO. A 53‑point quality check and a 1‑year warranty on the work.</p>
+          </li>
+          <li class="b-card reveal">
+            <div class="b-media"><img src="assets/benefits/invoice.webp" alt="Repair invoice next to a phone" loading="lazy" /></div>
+            <p><strong>100% transparency.</strong> Photos and invoices for every part replaced, on your phone.</p>
+          </li>
+        </ul>
+        <div class="scroller-nav">
+          <button type="button" class="arrow prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" /></svg></button>
+          <button type="button" class="arrow next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6" /></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 9. EARLY ACCESS ═════════ -->
+    <section class="section early" id="early-access">
+      <div class="container">
+        <div class="early-card reveal">
+          <div class="early-copy">
+            <p class="eyebrow">Get early access</p>
+            <h2 class="headline-md">Be first to get DriveCam.</h2>
+            <p class="body">We’re opening in phases, eligible cars first. Tell us about your car and we’ll message you when it’s ready.</p>
+          </div>
+
+          <div class="early-right">
+            <form class="early-form" novalidate>
+              <div class="field">
+                <span class="prefix">IND</span>
+                <input id="reg" name="reg" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder=" " required maxlength="12" />
+                <label for="reg">Car registration number</label>
+                <small class="err">Enter a valid number, like KA01AB1234</small>
+              </div>
+              <div class="field">
+                <span class="prefix">+91</span>
+                <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder=" " required maxlength="10" />
+                <label for="mobile">Mobile number</label>
+                <small class="err">Enter a 10‑digit mobile number</small>
+              </div>
+              <div class="field">
+                <input id="pincode" name="pincode" type="text" inputmode="numeric" autocomplete="postal-code" placeholder=" " required maxlength="6" />
+                <label for="pincode">Pincode</label>
+                <small class="err">Enter a 6‑digit pincode</small>
+              </div>
+              <button class="btn btn-lg" type="submit">Get early access</button>
+              <p class="fineprint">No payment needed. By clicking here, you agree to the <a href="#">Terms and Conditions</a>.</p>
+            </form>
+
+            <div class="early-done" hidden>
+              <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" /><path d="M15 27l7 7 15-16" /></svg>
+              <h3>You’re on the list.</h3>
+              <p>We’ll message you when access opens.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 10. FAQ ═════════ -->
+    <section class="section faq" id="faq">
+      <div class="container narrow">
+        <h2 class="headline-md reveal">Questions, answered.</h2>
+        <div class="faq-list reveal">
+          <details>
+            <summary>What is ACKO DriveCam?</summary>
+            <div><p>DriveCam is ACKO’s dashcam. It records every drive to your microSD card and locks the footage the moment it senses an impact. It comes with ACKO car insurance.</p></div>
+          </details>
+          <details>
+            <summary>Do I pay extra for DriveCam?</summary>
+            <div><p>No. DriveCam comes with the insurance. You only need to buy a microSD card separately, and you can optionally pay a small fee for professional installation.</p></div>
+          </details>
+          <details>
+            <summary>When does it launch?</summary>
+            <div><p>DriveCam with ACKO car insurance is launching soon and will open to eligible customers in phases. Check your eligibility above, and we will message you the moment it goes live.</p></div>
+          </details>
+          <details>
+            <summary>How does early access work?</summary>
+            <div><p>Enter your car’s registration number, mobile number and pincode. We check whether your car is eligible and message you the moment DriveCam is ready for it.</p></div>
+          </details>
+          <details>
+            <summary>Can ACKO or anyone else see my footage?</summary>
+            <div><p>No. Recordings stay on your microSD card and under your control. ACKO cannot access them. You share a clip only if you choose to.</p></div>
+          </details>
+          <details>
+            <summary>Does it include a microSD card?</summary>
+            <div><p>No. DriveCam records non‑stop, so it needs a high‑endurance microSD card (Class 10, U3, V30, up to 512GB). Our DriveCam page lists recommended cards.</p></div>
+          </details>
+        </div>
+        <a class="link" href="#">More questions <span aria-hidden="true">›</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" aria-label="ACKO footer">
+    <div class="footer-in">
+      <div class="footer-top">
+        <a class="logo-link" href="#top" aria-label="ACKO home"><svg class="logo" role="img" aria-label="ACKO"><use href="#acko-logo" /></svg></a>
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="#closer-look">Features</a><a href="#benefits">Benefits</a><a href="#early-access">Early access</a><a href="#faq">FAQs</a><a href="#top">Back to top ↑</a>
+        </nav>
+      </div>
+      <div class="footer-road" data-footer-road>
+        <div class="footer-line">
+          <p class="footer-tag"><span>Building the protection destination for your car</span></p>
+          <div class="footer-car" role="button" tabindex="0" aria-label="A car with its headlight flashing Drive safe in Morse code. Pull it back and let go: it runs forward and stops.">
+            <span class="footer-hint" aria-hidden="true">Pull me back →</span>
+            <div class="footer-beam" aria-hidden="true"><i></i></div>
+            <svg viewBox="0 0 108 46" aria-hidden="true" overflow="visible">
+              <defs>
+                <linearGradient id="footer-car-rim" x1="8" y1="0" x2="98" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#e6e2f2" stop-opacity=".75"/><stop offset=".85" stop-color="#cfc8e8" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+                <linearGradient id="footer-car-shoulder" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <filter id="footer-car-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".7"/></filter>
+                <filter id="footer-car-bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
+                <filter id="footer-car-glow" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="3.2"/></filter>
+                <filter id="footer-car-haze" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+              </defs>
+              <ellipse cx="54" cy="13" rx="38" ry="8" fill="#fff" opacity=".07" filter="url(#footer-car-haze)"/>
+              <ellipse cx="100.5" cy="20" rx="5" ry="3.6" fill="#ff2a44" opacity=".45" filter="url(#footer-car-glow)"/>
+              <path d="M8.2 36.2C7.4 34.8 7.1 32.6 7.2 30.2L7.5 25.3C7.6 23.9 8.1 22.9 8.9 22.3 9.3 21 9.8 20.6 10.3 20.3L21.4 18.6 31.1 17C32.4 16.8 33.4 16.3 34.4 15.5L45.4 10.2C46.6 9.4 48.4 8.6 50.6 8.4L85.3 8.6C88.6 8.8 91.2 9.4 93 10.4L89.8 11.7C91.8 12.6 93.6 13.9 94.8 15.6 96 16.2 97 16.8 97.6 17.7 98.6 21 99.1 24.6 99.2 28.1L99.2 33.9C99.2 34.8 98.4 35.3 97.1 35.3L93.1 35.6A9.7 9.7 0 0 0 73.9 35.6L73.6 36.4H34.3L34 35.6A9.7 9.7 0 0 0 14.8 35.6Z" fill="#040405"/>
+              <circle cx="24.4" cy="34.4" r="7.7" fill="#020202"/><circle cx="83.5" cy="34.4" r="7.7" fill="#020202"/>
+              <path d="M19.4 28.6A7.7 7.7 0 0 1 29.4 28.6M78.5 28.6A7.7 7.7 0 0 1 88.5 28.6" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width=".5"/>
+              <path d="M8.9 22.3C9.3 21 9.8 20.6 10.3 20.3L21.4 18.6 31.1 17C32.4 16.8 33.4 16.3 34.4 15.5L45.4 10.2C46.6 9.4 48.4 8.6 50.6 8.4L85.3 8.6C88.6 8.8 91.2 9.4 93 10.4" fill="none" stroke="url(#footer-car-rim)" stroke-width="1.6" opacity=".7" filter="url(#footer-car-bloom)"/>
+              <path d="M8.9 22.3C9.3 21 9.8 20.6 10.3 20.3L21.4 18.6 31.1 17C32.4 16.8 33.4 16.3 34.4 15.5L45.4 10.2C46.6 9.4 48.4 8.6 50.6 8.4L85.3 8.6C88.6 8.8 91.2 9.4 93 10.4" fill="none" stroke="url(#footer-car-rim)" stroke-width=".5"/>
+              <path d="M94.8 15.6C96 16.2 97 16.8 97.6 17.7" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width=".4"/>
+              <path d="M14 22.4L94 17.4" stroke="url(#footer-car-shoulder)" stroke-width=".7" filter="url(#footer-car-soft)"/>
+              <path d="M40.8 16.9C41.4 15.4 42.6 14.6 44.2 14.5L45 17 41.6 17.6Z" fill="#060607" stroke="#fff" stroke-opacity=".35" stroke-width=".3"/>
+              <g class="fl-lamp"><path d="M8.4 23.2L19.4 21.4 19.6 22.2 8.8 24.8Z" fill="#fff" opacity=".9" filter="url(#footer-car-bloom)"/>
+              <path d="M8.4 23.2L19.4 21.4 19.6 22.2 8.8 24.8Z" fill="#f6f8ff"/></g>
+              <path d="M8.4 31.2L13.6 30.4" stroke="#fff" stroke-opacity=".12" stroke-width=".5" stroke-linecap="round"/>
+              <path d="M91.6 19L97.8 18.4 98.2 20.6 92.4 21.2Z" fill="#ff3550" filter="url(#footer-car-soft)"/>
+              <path d="M91.6 19L97.8 18.4 98.2 20.6 92.4 21.2Z" fill="#ff5c70"/>
+            </svg>
+          </div>
+        </div>
+        <div class="footer-dash" aria-hidden="true"><i class="lit"></i><i class="pool"></i></div>
+        <p class="footer-morse" data-morse="DRIVE SAFE" aria-hidden="true"></p>
+      </div>
+      <p class="footer-note">DriveCam comes with ACKO car insurance. No payment needed to join early access. Availability is phased and subject to eligibility. microSD card sold separately. Footage shown is a simulation.</p>
+    </div>
+  </footer>
+</body>
+</html>
